@@ -1,0 +1,6 @@
+﻿services:
+  recipesapi:
+    image: recipesapi
+    build:
+      context: .
+      dockerfile: RecipesApi/Dockerfile
