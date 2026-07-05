@@ -4,3 +4,9 @@
     build:
       context: .
       dockerfile: RecipesApi/Dockerfile
+    ports:
+      - "8081:5001"
+    environment:
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS}
+      - ASPNETCORE_EXPENSES_URLS=${ASPNETCORE_EXPENSES_URLS}
+      - CONNECTION_STRING=${CONNECTION_STRING}

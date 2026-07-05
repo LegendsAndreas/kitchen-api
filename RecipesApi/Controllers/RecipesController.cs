@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Npgsql;
 using RecipesApi.Models;
 
@@ -9,9 +10,9 @@ public class RecipesController : ControllerBase
 {
     private readonly string _connectionString;
 
-    public RecipesController(IConfiguration configuration)
+    public RecipesController(IOptions<RecipeDbOptions> options)
     {
-        _connectionString = configuration.GetConnectionString("DefaultConnection");
+        _connectionString = options.Value.ConnectionString;
     }
 
     public ActionResult TestConnection()
