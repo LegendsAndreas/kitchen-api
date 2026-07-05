@@ -40,7 +40,6 @@ public class Program
                 {
                     policyBuilder
                         .WithOrigins(
-                            "http://10.122.18.67:8090",
                             expensesHost
                         )
                         .AllowAnyMethod()
